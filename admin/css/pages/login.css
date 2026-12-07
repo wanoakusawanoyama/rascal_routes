@@ -1,0 +1,301 @@
+/* ========================================
+   管理者ログイン画面
+======================================== */
+
+.admin-login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    /* メインエリア */
+    .admin-login {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 50px 20px;
+    }
+
+    /* ロゴ */
+    .admin-login-logo {
+        text-align: center;
+        margin-bottom: 30px;
+
+        img {
+            width: 260px;
+        }
+
+        p {
+            margin-top: 5px;
+            font-size: 14px;
+            letter-spacing: 0.15em;
+        }
+    }
+
+    /* ログインカード */
+    .admin-login-card {
+        width: 100%;
+        max-width: 440px;
+        padding: 40px;
+        background-color: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(36, 70, 56, 0.08);
+
+        /* 見出し */
+        .admin-login-heading {
+            text-align: center;
+            margin-bottom: 30px;
+
+            h1 {
+                font-size: 24px;
+                font-weight: 700;
+                letter-spacing: 0.05em;
+            }
+
+            p {
+                margin-top: 5px;
+                font-size: 12px;
+                letter-spacing: 0.2em;
+                color: #367F91;
+            }
+        }
+        /* エラーメッセージ */
+        .admin-login-error {
+            margin-bottom: 24px;
+            padding: 12px 15px;
+            background-color: #FCEDEA;
+            border: 1px solid #E5B7AE;
+            border-radius: 6px;
+            color: #A33D2D;
+
+            p {
+                font-size: 14px;
+                line-height: 1.7;
+            }
+        }
+
+        /* 入力項目 */
+        .admin-form-group {
+            margin-bottom: 24px;
+
+            label {
+                display: block;
+                margin-bottom: 8px;
+                font-size: 14px;
+                font-weight: 700;
+            }
+
+            input {
+                display: block;
+                width: 100%;
+                padding: 12px 15px;
+                border: 1px solid #BFCBC3;
+                border-radius: 6px;
+                background-color: #fff;
+                color: #244638;
+                font-size: 16px;
+
+                &::placeholder {
+                    color: #999;
+                    font-size: 14px;
+                }
+
+                &:focus {
+                    border-color: #367F91;
+                    outline: 2px solid #E5F0F2;
+                }
+            }
+        }
+
+        /* パスワード入力エリア */
+        .admin-password-field {
+            position: relative;
+
+            input {
+                padding-right: 50px;
+            }
+
+            /* 表示切り替えボタン */
+            .admin-password-toggle {
+                position: absolute;
+                top: 50%;
+                right: 5px;
+                transform: translateY(-50%);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 44px;
+                height: 44px;
+                padding: 0;
+                border: none;
+                background-color: transparent;
+                color: #367F91;
+
+                    &:hover {
+                        color: #244638;
+                    }
+
+                    &:focus-visible {
+                        outline: 2px solid #367F91;
+                        border-radius: 4px;
+                    }
+
+                .password-eye-off {
+                    display: none;
+                }
+
+                &.is-visible {
+                    .password-eye {
+                        display: none;
+                    }
+
+                    .password-eye-off {
+                        display: block;
+                    }
+                }
+            }
+        }
+
+        /* ログインボタン */
+        .admin-login-button {
+            display: block;
+            width: 100%;
+            margin-top: 30px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #244638;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            transition: background-color 0.3s;
+
+            &:hover {
+                background-color: #367F91;
+            }
+
+            &:focus-visible {
+                outline: 2px solid #367F91;
+                outline-offset: 4px;
+            }
+        }
+    }
+
+    /* 旅するタケノコ */
+    .admin-login-mascot {
+        margin-top: 25px;
+        text-align: center;
+
+        img {
+            width: 100px;
+        }
+
+        p {
+            margin-top: 8px;
+            font-size: 14px;
+        }
+    }
+
+    /* フッター */
+    .admin-login-footer {
+        padding: 15px 20px;
+        text-align: center;
+
+        small {
+            font-size: 12px;
+            letter-spacing: 0.05em;
+        }
+    }
+}
+
+/* ========================================
+   管理者ログイン画面 スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 767px) {
+
+    .admin-login-page {
+        min-height: 100dvh;
+
+        /* メインエリア */
+        .admin-login {
+            padding: 30px 20px;
+        }
+
+        /* ロゴ */
+        .admin-login-logo {
+            margin-bottom: 25px;
+
+            img {
+                width: 220px;
+            }
+
+            p {
+                font-size: 12px;
+            }
+        }
+
+        /* ログインカード */
+        .admin-login-card {
+            padding: 30px 25px;
+            border-radius: 12px;
+
+            /* 見出し */
+            .admin-login-heading {
+                margin-bottom: 25px;
+
+                h1 {
+                    font-size: 22px;
+                }
+
+                p {
+                    font-size: 11px;
+                }
+            }
+
+            /* 入力項目 */
+            .admin-form-group {
+                margin-bottom: 20px;
+
+                input {
+                    padding: 12px;
+                }
+            }
+
+            /* ログインボタン */
+            .admin-login-button {
+                margin-top: 25px;
+            }
+            /* パスワード入力エリア */
+            .admin-password-field {
+                input {
+                    padding-right: 50px;
+                }
+            }
+        }
+
+        /* 旅するタケノコ */
+        .admin-login-mascot {
+            margin-top: 20px;
+
+            img {
+                width: 80px;
+            }
+
+            p {
+                font-size: 13px;
+            }
+        }
+
+        /* フッター */
+        .admin-login-footer {
+            padding: 10px 20px;
+
+            small {
+                font-size: 11px;
+            }
+        }
+    }
+}

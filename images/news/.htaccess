@@ -1,0 +1,12 @@
+# ディレクトリ一覧の表示を禁止
+Options -Indexes -ExecCGI
+
+# 許可した画像ファイル以外へのアクセスを禁止
+<FilesMatch "(?i)^(?![a-f0-9]{32}\.(jpg|png|webp)$).*$">
+    Require all denied
+</FilesMatch>
+
+# 画像ファイルをPHPなどとして実行させない
+<FilesMatch "(?i)^[a-f0-9]{32}\.(jpg|png|webp)$">
+    SetHandler None
+</FilesMatch>

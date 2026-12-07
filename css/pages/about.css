@@ -1,0 +1,237 @@
+
+
+.about-title {
+    background-color: #F5F0E6;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.about-title h1 {
+    color: #244638;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.about-title p {
+    color: #244638;
+    font-size: 22px;
+    font-weight: normal;
+}
+
+
+.about-message {
+    background-color: #367F91;
+    color: #F5F0E6;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.about-message h2 {
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+.about-message p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.about-message p:last-child {
+    margin-bottom: 0;
+}
+
+
+
+.about-origin {
+    background-color: #367F91;
+    color: #F5F0E6;
+    padding: 60px 20px 40px;
+    overflow: hidden;
+}
+
+.about-origin h2 {
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.about-origin-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.about-origin-text {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.about-origin-text p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.about-origin-text p:last-child {
+    margin-bottom: 0;
+}
+
+.about-origin-image {
+    width: 180px;
+    margin-top: -20px;
+    position: relative;
+    z-index: 2;
+}
+
+.about-origin-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/*マスコット でんぐり返し*/
+
+.about-origin-image {
+    animation: mascot-roll 6s linear infinite;
+}
+
+@keyframes mascot-roll {
+    0% {
+        transform: translateX(55vw) rotate(0deg);
+    }
+
+    100% {
+        transform: translateX(-55vw) rotate(-1440deg);
+    }
+}
+
+@media screen and (max-width: 767px) {
+
+    /* ページタイトル */
+    .about-title {
+        padding: 50px 20px;
+    }
+
+    .about-title h1 {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    .about-title p {
+        font-size: 18px;
+    }
+
+    /* 私たちが大切にしていること */
+    .about-message {
+        padding: 60px 20px;
+    }
+
+    .about-message h2 {
+        font-size: 20px;
+        margin-bottom: 25px;
+    }
+
+    .about-message p {
+        font-size: 14px;
+        line-height: 1.9;
+        margin-bottom: 25px;
+    }
+
+    /* RASCAL ROUTES 名前の由来 */
+    .about-origin {
+        padding: 50px 15px 30px;
+    }
+
+    .about-origin h2 {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+
+    .about-origin-text p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .about-origin-image {
+        width: 120px;
+        margin-top: -10px;
+    }
+
+    /* スマホ用でんぐり返し */
+    @keyframes mascot-roll {
+        0% {
+            transform: translateX(60vw) rotate(0deg);
+        }
+
+        100% {
+            transform: translateX(-60vw) rotate(-1440deg);
+        }
+    }
+
+}
+
+
+/* =========================
+   会社概要
+========================= */
+.about-company {
+    background-color: #E5DFD2;
+    color: #244638;
+    max-width: 610px;
+    margin: 60px auto;
+    padding: 30px 50px 40px;
+}
+
+.about-company h2 {
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.company-list {
+    max-width: 410px;
+    margin: 0 auto;
+}
+
+.company-item {
+    display: flex;
+    align-items: center;
+    padding: 20px 5px;
+    border-bottom: 1px solid #244638;
+}
+
+.company-item dt {
+    width: 100px;
+    flex-shrink: 0;
+}
+
+.company-item dd {
+    flex: 1;
+    margin: 0;
+}
+@media screen and (max-width: 767px) {
+/* 会社概要 */
+.about-company {
+    margin: 5opx 15px;
+    padding: 30px 20px;
+}
+
+.about-company h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.company-item {
+    padding: 18px 0;
+    font-size: 13px;
+}
+
+.company-item dt {
+    width: 80px;
+}
+}
+
+

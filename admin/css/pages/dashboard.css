@@ -1,0 +1,219 @@
+/* ==============================
+   管理画面ダッシュボード
+============================== */
+
+.admin-dashboard {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #F5F0E6;
+    color: #244638;
+
+    .admin-main {
+        flex: 1;
+        padding: 50px 20px 60px;
+    }
+
+    /* 管理画面タイトル */
+    .admin-dashboard-heading {
+        text-align: center;
+        margin-bottom: 40px;
+
+        h1 {
+            font-size: 30px;
+            margin: 0 0 15px;
+        }
+
+        p {
+            font-size: 16px;
+            margin: 0;
+        }
+    }
+
+    /* 管理メニュー */
+    .admin-menu {
+        max-width: 600px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    /* 共通カード */
+    .admin-menu-card {
+        background-color: #fff;
+        border-radius: 15px;
+        padding: 30px;
+
+        h2 {
+            font-size: 22px;
+            margin: 0 0 10px;
+        }
+
+        > p {
+            font-size: 15px;
+            color: #555;
+            margin: 0 0 20px;
+        }
+    }
+
+    /* お知らせ件数 */
+    .admin-news-count {
+        display: flex;
+        justify-content: space-around;
+        text-align: center;
+        border-top: 1px solid #ddd;
+        padding: 20px 0;
+
+        .admin-count-item {
+
+            p {
+                margin: 0 0 5px;
+            }
+
+            strong {
+                font-size: 30px;
+            }
+
+            span {
+                font-size: 14px;
+                color: #555;
+            }
+        }
+    }
+
+    /* お問い合わせ件数 */
+    .admin-contacts-count {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        border-top: 1px solid #ddd;
+        padding: 20px 0;
+
+        span {
+            font-size: 15px;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        strong {
+            font-size: 30px;
+            color: #BD7C43;
+        }
+    }
+
+    /* 共通一覧ボタン */
+    .admin-menu-button {
+        display: block;
+        padding: 14px 20px;
+        border-radius: 8px;
+        color: #fff;
+        text-align: center;
+        text-decoration: none;
+        font-size: 16px;
+        transition: opacity 0.2s;
+
+        &:hover {
+            opacity: 0.8;
+        }
+    }
+
+    /* お知らせ管理の配色 */
+    .admin-news-card {
+
+        h2 {
+            color: #367F91;
+        }
+
+        .admin-menu-button {
+            background-color: #367F91;
+        }
+    }
+
+    /* お問い合わせ管理の配色 */
+    .admin-contacts-card {
+
+        .admin-menu-button {
+            background-color: #244638;
+        }
+    }
+}
+/* ダッシュボード：スマートフォン対応 */
+@media screen and (max-width: 767px) {
+
+    .admin-dashboard {
+
+        .admin-main {
+            padding: 30px 15px 40px;
+        }
+
+        .admin-dashboard-heading {
+            margin-bottom: 25px;
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 10px;
+            }
+
+            p {
+                font-size: 14px;
+            }
+        }
+
+        .admin-menu {
+            gap: 20px;
+        }
+
+        .admin-menu-card {
+            padding: 20px;
+            border-radius: 12px;
+
+            h2 {
+                font-size: 20px;
+            }
+
+            > p {
+                font-size: 14px;
+            }
+        }
+
+        .admin-news-count {
+            padding: 15px 0;
+
+            .admin-count-item {
+
+                strong {
+                    font-size: 26px;
+                }
+
+                span {
+                    font-size: 13px;
+                }
+            }
+        }
+
+        .admin-contacts-count {
+            flex-direction: column;
+            gap: 5px;
+            padding: 15px 0;
+            text-align: center;
+
+            span {
+                font-size: 14px;
+            }
+
+            strong {
+                font-size: 26px;
+            }
+        }
+
+        .admin-menu-button {
+            font-size: 14px;
+            padding: 12px 10px;
+        }
+    }
+}

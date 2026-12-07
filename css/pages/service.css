@@ -1,0 +1,289 @@
+
+.service-page {
+
+    /* ページタイトル・導入文 */
+    .service-intro {
+        background-color: #F5F0E6;
+        color: #244638;
+        text-align: center;
+        padding: 70px 20px 80px;
+
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .service-subtitle {
+            font-size: 14px;
+            margin-bottom: 45px;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .service-description {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+    }
+
+    /* サービスメニュー */
+    .service-menu {
+        background-color: #367F91;
+        padding: 50px 20px 80px;
+        text-align: center;
+
+        h2 {
+            color: #F5F0E6;
+            font-size: 22px;
+            margin-bottom: 45px;
+        }
+
+        .service-menu-list {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+        }
+
+        .service-card {
+            background-color: #F5F0E6;
+            color: #244638;
+            width: 280px;
+            padding: 10px 15px 25px;
+            text-align: center;
+
+            .service-card-label {
+                font-size: 13px;
+                margin-bottom: 25px;
+            }
+
+            h3 {
+                font-size: 18px;
+                margin-bottom: 25px;
+                white-space: nowrap;
+            }
+
+            .service-card-price {
+                font-size: 14px;
+                margin-bottom: 25px;
+
+                strong {
+                    font-size: 16px;
+                }
+
+                .service-free {
+                    color: #E58B4A;
+                }
+            }
+
+            .service-card-description {
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        }
+    }
+
+/* ご利用の流れ */
+    .service-flow {
+        background-color: #E5DFD2;
+        padding: 50px 20px 45px;
+
+        h2 {
+            color: #367F91;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .service-flow-list {
+            background-color: #367F91;
+            color: #F5F0E6;
+            max-width: 610px;
+            margin: 0 auto;
+            padding: 25px 20px 25px 160px;
+            list-style: none;
+        }
+
+        .service-flow-item {
+            margin-bottom: 20px;
+
+            h3 {
+                font-size: 14px;
+                font-weight: bold;
+                margin-bottom: 3px;
+            }
+
+            p {
+                font-size: 14px;
+                line-height: 1.6;
+                padding-left: 10px;
+            }
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+/* ご利用にあたって */
+    .service-notice {
+        background-color: #F5F0E6;
+        padding: 60px 20px 70px;
+        color: #244638;
+
+        h2 {
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .service-notice-content {
+            background-color: #E5DFD2;
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 40px 20px 40px 80px ;
+            text-align: left;
+
+            p {
+                font-size: 14px;
+                line-height: 1.9;
+                margin-bottom: 25px;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+
+            strong {
+                font-weight: bold;
+            }
+        }
+    }
+}
+
+
+/* =========================
+   スマートフォン対応
+   767px以下
+========================= */
+
+@media screen and (max-width: 767px) {
+
+    .service-page {
+
+        /* ページタイトル・導入文 */
+        .service-intro {
+            padding: 50px 20px 60px;
+
+            h1 {
+                font-size: 22px;
+                margin-bottom: 15px;
+            }
+
+            .service-subtitle {
+                font-size: 13px;
+                margin-bottom: 35px;
+            }
+
+            h2 {
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+
+            .service-description {
+                font-size: 14px;
+                line-height: 1.9;
+            }
+        }
+
+        /* サービスメニュー */
+        .service-menu {
+            padding: 50px 20px 60px;
+
+            h2 {
+                font-size: 20px;
+                margin-bottom: 30px;
+            }
+
+            .service-menu-list {
+                flex-direction: column;
+                align-items: center;
+                gap: 25px;
+            }
+
+            .service-card {
+                width: 100%;
+                max-width: 320px;
+                padding: 20px 15px 30px;
+
+                h3 {
+                    font-size: 17px;
+                    white-space: normal;
+                }
+
+                .service-card-description {
+                    font-size: 14px;
+                }
+            }
+        }
+
+        /* ご利用の流れ */
+        .service-flow {
+            padding: 50px 15px;
+
+            h2 {
+                font-size: 20px;
+                margin-bottom: 25px;
+            }
+
+            .service-flow-list {
+                max-width: 100%;
+                padding: 30px 20px;
+            }
+
+            .service-flow-item {
+                margin-bottom: 25px;
+
+                h3 {
+                    font-size: 14px;
+                }
+
+                p {
+                    font-size: 13px;
+                    line-height: 1.7;
+                    padding-left: 10px;
+                }
+            }
+        }
+
+        /* ご利用にあたって */
+        .service-notice {
+            padding: 50px 15px 60px;
+
+            h2 {
+                font-size: 20px;
+                margin-bottom: 25px;
+            }
+
+            .service-notice-content {
+                max-width: 100%;
+                padding: 30px 20px;
+
+                p {
+                    font-size: 13px;
+                    line-height: 1.9;
+                    margin-bottom: 20px;
+                }
+
+                br {
+                    display: none;
+                }
+            }
+        }
+    }
+}
+

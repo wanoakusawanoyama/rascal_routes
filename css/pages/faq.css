@@ -1,0 +1,161 @@
+
+.faq-section {
+    background-color: #F5F0E6;
+    color: #244638;
+    padding: 80px 20px;
+
+    .faq-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+
+        /* ページタイトル */
+        h1 {
+            max-width: 300px;
+            margin: 0 auto 25px;
+            padding: 10px 20px;
+            font-size: 24px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* リード文 */
+        .faq-lead {
+            color: #244638;
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* 質問一覧 */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+
+            /* 質問ボックス */
+            .faq-item {
+                background-color: #fff;
+                border: 1px solid #E4DDD0;
+                border-radius: 10px;
+                overflow: hidden;
+                margin-bottom: 40px;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+
+                /* 質問 */
+                summary {
+                    display: flex;
+                    align-items: center;
+                    gap: 20px;
+                    padding: 25px 35px 25px 80px;
+                    font-size: 16px;
+                    line-height: 1.6;
+                    list-style: none;
+                    cursor: pointer;
+                    transition: background-color 0.3s;
+
+                    /* 標準の三角マークを非表示 */
+                    &::-webkit-details-marker {
+                        display: none;
+                    }
+
+                    &:hover {
+                        background-color: #E3EDE5;
+                    }
+
+                    .faq-number {
+                        flex-shrink: 0;
+                    }
+
+                    .faq-question {
+                        flex: 1;
+                        min-width: 0;
+                    }
+
+                    /* 閉じているとき */
+                    &::after {
+                        content: "＋";
+                        font-size: 18px;
+                        flex-shrink: 0;
+                    }
+                }
+
+                /* 開いているとき */
+                &[open] {
+
+                    summary::after {
+                        content: "−";
+                    }
+                }
+
+                /* 回答 */
+                .faq-answer {
+                    background-color: #E3EDE5;
+                    padding: 25px 80px ;
+                    font-size: 16px;
+                    line-height: 1.8;
+                    overflow-wrap: anywhere;
+
+                    p {
+                        margin: 0;
+                        color: #162c23;
+                    }
+                }
+            }
+        }
+    }
+}
+/* スマートフォン対応 */
+@media screen and (max-width: 767px) {
+
+    .faq-section {
+        padding: 50px 20px;
+
+        .faq-inner {
+
+            /* ページタイトル */
+            h1 {
+                font-size: 20px;
+                padding: 0;
+                margin-bottom: 20px;
+            }
+
+            /* リード文 */
+            .faq-lead {
+                font-size: 14px;
+                line-height: 1.8;
+                margin-bottom: 30px;
+            }
+
+            /* 質問一覧 */
+            .faq-list {
+
+                .faq-item {
+                    margin-bottom: 20px;
+
+                    /* 質問 */
+                    summary {
+                        padding: 20px 15px;
+                        gap: 10px;
+                        align-items: flex-start;
+                        font-size: 14px;
+                        line-height: 1.7;
+
+                        &::after {
+                            font-size: 16px;
+                        }
+                    }
+
+                    /* 回答 */
+                    .faq-answer {
+                        padding: 20px 15px;
+                        font-size: 14px;
+                        line-height: 1.8;
+                    }
+                }
+            }
+        }
+    }
+}

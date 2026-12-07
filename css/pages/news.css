@@ -1,0 +1,163 @@
+/* お知らせ一覧 */
+.news-section {
+    background-color: #F5F0E6;
+    color: #244638;
+    padding: 80px 20px;
+
+    .news-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+
+        h1 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .news-list {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0;
+            list-style: none;
+
+            li {
+                margin-bottom: 20px;
+
+                a {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    gap: 30px;
+                    background-color: #fff;
+                    color: #244638;
+                    padding: 25px 50px;
+                    text-decoration: none;
+                    transition: background-color 0.3s;
+
+                    &:hover {
+                        background-color: #E5F0F2;
+                    }
+
+                    .news-content {
+                        flex: 1;
+
+                        time {
+                            display: block;
+                            color: #367F91;
+                            font-size: 14px;
+                            margin-bottom: 5px;
+                        }
+
+                        p {
+                            font-size: 16px;
+                            line-height: 1.8;
+                            margin: 0;
+                        }
+                    }
+
+                    .news-arrow {
+                        font-size: 18px;
+                        flex-shrink: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+/* ページネーション */
+.news-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+
+    a,
+    .pagination-disabled {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid #244638;
+        background-color: #fff;
+        color: #244638;
+        font-size: 16px;
+        text-decoration: none;
+    }
+
+    a {
+        transition: background-color 0.3s, color 0.3s;
+
+        &:hover,
+        &.current {
+            background-color: #244638;
+            color: #fff;
+        }
+    }
+
+    .pagination-disabled {
+        opacity: 0.3;
+    }
+}
+
+/* スマートフォン対応 */
+@media screen and (max-width: 767px) {
+
+    /* お知らせ一覧 */
+    .news-section {
+        padding: 50px 20px;
+
+        .news-inner {
+
+            h1 {
+                font-size: 20px;
+                line-height: 1.6;
+                margin-bottom: 30px;
+            }
+
+            .news-list {
+
+                li {
+                    margin-bottom: 15px;
+
+                    a {
+                        padding: 20px;
+                        gap: 15px;
+
+                        .news-content {
+
+                            time {
+                                font-size: 12px;
+                            }
+
+                            p {
+                                font-size: 14px;
+                                line-height: 1.7;
+                            }
+                        }
+
+                        .news-arrow {
+                            font-size: 16px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* ページネーション */
+    .news-pagination {
+        gap: 8px;
+        margin-top: 30px;
+        margin-bottom: 20px;
+
+        a,
+        .pagination-disabled {
+            width: 36px;
+            height: 36px;
+            font-size: 14px;
+        }
+    }
+}

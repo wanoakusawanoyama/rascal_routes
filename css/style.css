@@ -1,0 +1,13 @@
+/* 共通CSS */
+@import url("common/common.css");
+@import url("common/header.css");
+@import url("common/footer.css");
+
+@import url("pages/top.css");
+@import url("pages/about.css");
+@import url("pages/service.css");
+@import url("pages/plans.css");
+@import url("pages/news.css");
+@import url("pages/news_detail.css");
+@import url("pages/faq.css");
+@import url("pages/contact.css");

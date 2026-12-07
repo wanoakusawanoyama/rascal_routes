@@ -1,0 +1,622 @@
+
+.plans-page {
+
+    /* ページタイトル・導入文 */
+    .plans-intro {
+        background-color: #F5F0E6;
+        color: #244638;
+        text-align: center;
+        padding: 70px 20px 80px;
+
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .plans-subtitle {
+            font-size: 18px;
+            margin-bottom: 45px;
+        }
+
+        .plans-description {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+    }
+
+    /* ツアープラン紹介 */
+    .plans-tour {
+        background-color: #E6E0D4;
+        color: #244638;
+        padding: 70px 20px 90px;
+
+        .plans-tour-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-start;
+            gap: 50px;
+        }
+
+        /* 左側：メイン写真 */
+        .plans-tour-main {
+            flex: 6;
+            min-width: 0;
+
+            h2 {
+                font-size: 20px;
+                line-height: 1.5;
+                margin-bottom: 15px;
+            }
+
+            img {
+                display: block;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 16 / 9;
+                object-fit: cover;
+            }
+
+            h3 {
+                font-size: 17px;
+                margin-top: 18px;
+                margin-bottom: 8px;
+            }
+
+            p {
+                font-size: 14px;
+            }
+        }
+
+        /* 右側：ツアー概要 */
+        .plans-tour-info {
+            flex: 4;
+            min-width: 0;
+
+            h2 {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+
+            .plans-tour-details {
+                background-color: #F5F0E6;
+                margin-bottom: 30px;
+
+                div {
+                    display: flex;
+                    border-bottom: 1px solid #D5CDBE;
+                    font-size: 14px;
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+
+                    dt {
+                        width: 100px;
+                        flex-shrink: 0;
+                        padding: 12px;
+                        font-weight: bold;
+                        background-color: #EDE7DB;
+                    }
+
+                    dd {
+                        margin: 0;
+                        padding: 12px;
+                        line-height: 1.5;
+                    }
+                }
+            }
+
+            h3 {
+                font-size: 17px;
+                margin-bottom: 15px;
+            }
+
+            /* 料金カード */
+            .plans-price-list {
+                display: flex;
+                gap: 10px;
+
+                .plans-price-card {
+                    flex: 1;
+                    min-width: 0;
+                    background-color: #F5F0E6;
+                    border: 1px solid #D5CDBE;
+                    border-radius: 8px;
+                    padding: 18px 6px;
+                    text-align: center;
+
+                    .plans-price-members {
+                        font-size: 14px;
+                        font-weight: bold;
+                        margin-bottom: 12px;
+                    }
+
+                    .plans-price-amount {
+                        font-size: 17px;
+                        font-weight: bold;
+                        color: #D98B50;
+                        white-space: nowrap;
+                        margin-bottom: 8px;
+                    }
+
+                    .plans-price-note {
+                        font-size: 12px;
+                    }
+                }
+            }
+        }
+    }
+
+    /* 8日間の旅の全行程 */
+    .plans-itinerary {
+        background-color: #F5F0E6;
+        color: #244638;
+        padding: 70px 20px 90px;
+
+        .plans-itinerary-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .plans-day-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* 各DAYのカード */
+        .plans-day-card {
+            background-color: #E3EDE5;
+            border: 1px solid #E4DDD0;
+            border-radius: 12px;
+            padding: 30px 35px;
+
+            .plans-day-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 20px;
+
+                .plans-day-number {
+                    background-color: #244638;
+                    color: #F5F0E6;
+                    padding: 8px 20px;
+                    border-radius: 6px;
+                    font-size: 16px;
+                    font-weight: bold;
+                }
+
+                .plans-day-stay {
+                    font-size: 15px;
+                }
+            }
+
+            h3 {
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+
+            .plans-day-description {
+                font-size: 15px;
+                line-height: 1.8;
+                margin-bottom: 20px;
+
+                .plans-emphasis {
+                    font-weight: bold;
+                    background: linear-gradient(transparent 65%, #E8BB83 65%)
+                }
+            }
+
+            /* 写真を見るボタン */
+            .plans-photo-toggle {
+                display: block;
+                margin-left: auto;
+                padding: 10px 22px;
+                background-color: #fff;
+                color: #D98B50;
+                border: 1px solid #D98B50;
+                border-radius: 25px;
+                font-size: 14px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: 0.3s;
+
+                &:hover {
+                    background-color: #D98B50;
+                    color: #fff;
+                }
+            }
+
+            /* 写真3枚 */
+            .plans-day-photos {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+                margin-top: 25px;
+
+                &[hidden] {
+                    display: none;
+                }
+
+                img {
+                    display: block;
+                    width: 100%;
+                    aspect-ratio: 4 / 3;
+                    object-fit: cover;
+                    border-radius: 8px;
+                }
+            }
+        }
+        .plans-day-card:last-child {
+            .plans-day-photos {
+                img:nth-child(3) {
+                    object-fit: contain;
+                }
+            }
+        }
+    }
+
+    /* この旅は、こうして生まれました。 */
+    .plans-story {
+        background-color: #E5F0F2;
+        color: #244638;
+        padding: 80px 20px 90px;
+
+        .plans-story-inner {
+            /* border: #244638 solid 1px; */
+            /* border-radius: 12px; */
+            max-width: 600px;
+            margin: 0 auto;
+
+            > p {
+                font-size: 15px;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            h2 {
+                font-size: 24px;
+                text-align: center;
+                margin-bottom: 20px;
+
+                &::after {
+                    content: "";
+                    display: block;
+                    width: 50px;
+                    height: 3px;
+                    background-color: #D98B50;
+                    margin: 15px auto 0;
+                    border-radius: 3px;
+                }
+            }
+
+            .plans-story-lead {
+                font-size: 18px;
+                text-align: center;
+            }
+        }
+
+        /* 旅行企画・提案内容 */
+        .plans-story-details {
+            max-width: 300px;
+            margin: 0 auto ;
+            padding: 20px 50px 35px;
+
+
+            h3 {
+                font-size: 18px;
+                text-align: center;
+                margin-bottom: 25px;
+            }
+
+            ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+
+                li {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 15px;
+                    font-size: 15px;
+                    margin-bottom: 15px;
+
+                    &::before {
+                        content: "✓";
+                        color: #D98B50;
+                        font-weight: bold;
+                        flex-shrink: 0;
+                    }
+
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+        }
+
+        /* 旅行企画・提案料 */
+        .plans-story-price {
+            max-width: 400px;
+            margin: 0 auto 25px;
+            padding: 25px 0 ;
+            background-color: #D98B50;
+            color: #F5F0E6;
+            text-align: center;
+            border-radius: 10px;
+
+            .plans-story-price-label {
+                font-size: 17px;
+                margin-bottom: 10px;
+            }
+
+            .plans-story-price-amount {
+                font-size: 36px;
+                font-weight: bold;
+                margin: 0;
+
+                span {
+                    font-size: 20px;
+                    margin-left: 5px;
+                }
+            }
+            .plans-story-notice {
+                font-size: 12px;
+                text-align: center;
+                margin-top: 10px;
+            }
+        }
+    }
+}
+
+
+/* ========================================
+   スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 768px) {
+
+    .plans-page {
+
+        /* ページタイトル・導入文 */
+        .plans-intro {
+            padding: 45px 20px 50px;
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 15px;
+            }
+
+            .plans-subtitle {
+                font-size: 13px;
+                margin-bottom: 25px;
+            }
+
+            .plans-description {
+                font-size: 13px;
+            }
+        }
+
+
+        /* ツアープラン紹介 */
+        .plans-tour {
+            padding: 40px 20px 50px;
+
+            .plans-tour-inner {
+                flex-direction: column;
+                gap: 35px;
+            }
+
+            /* メイン写真・キャッチコピー */
+            .plans-tour-main {
+                width: 100%;
+
+                h2 {
+                    font-size: 17px;
+                    margin-bottom: 15px;
+                }
+
+                h3 {
+                    font-size: 16px;
+                    margin-top: 15px;
+                }
+
+                p {
+                    font-size: 13px;
+                }
+            }
+
+            /* ツアー概要 */
+            .plans-tour-info {
+                width: 100%;
+
+                h2 {
+                    font-size: 18px;
+                    margin-bottom: 15px;
+                }
+
+                .plans-tour-details {
+                    margin-bottom: 25px;
+
+                    div {
+                        font-size: 13px;
+
+                        dt {
+                            width: 85px;
+                            padding: 10px;
+                        }
+
+                        dd {
+                            min-width: 0;
+                            padding: 10px;
+                            overflow-wrap: anywhere;
+                        }
+                    }
+                }
+
+                h3 {
+                    font-size: 16px;
+                }
+
+                /* 料金カード */
+                .plans-price-list {
+                    gap: 6px;
+
+                    .plans-price-card {
+                        padding: 15px 3px;
+
+                        .plans-price-members {
+                            font-size: 12px;
+                            margin-bottom: 8px;
+                        }
+
+                        .plans-price-amount {
+                            font-size: clamp(12px, 3.5vw, 16px);
+                            margin-bottom: 5px;
+                        }
+
+                        .plans-price-note {
+                            font-size: 11px;
+                        }
+                    }
+                }
+            }
+        }
+
+
+        /* 8日間の旅の全行程 */
+        .plans-itinerary {
+            padding: 45px 15px 50px;
+
+            h2 {
+                font-size: 22px;
+                margin-bottom: 30px;
+            }
+
+            .plans-day-list {
+                gap: 15px;
+            }
+
+            .plans-day-card {
+                padding: 20px 15px;
+                border-radius: 10px;
+
+                .plans-day-header {
+                    margin-bottom: 15px;
+
+                    .plans-day-number {
+                        font-size: 14px;
+                        padding: 6px 15px;
+                    }
+
+                    .plans-day-stay {
+                        font-size: 12px;
+                    }
+                }
+
+                h3 {
+                    font-size: 16px;
+                    margin-bottom: 10px;
+                }
+
+                .plans-day-description {
+                    font-size: 13px;
+                    margin-bottom: 15px;
+                }
+
+                /* 写真を見るボタン */
+                .plans-photo-toggle {
+                    font-size: 12px;
+                    padding: 12px 18px;
+                    min-height: 44px;
+                }
+
+                /* 写真3枚 */
+                .plans-day-photos {
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 6px;
+                    margin-top: 15px;
+
+                    img {
+                        border-radius: 5px;
+                    }
+                }
+            }
+        }
+
+
+        /* この旅は、こうして生まれました。 */
+        .plans-story {
+            padding: 50px 20px 60px;
+
+            .plans-story-inner {
+
+                h2 {
+                    font-size: 20px;
+                    margin-bottom: 20px;
+                }
+
+                > p {
+                    font-size: 13px;
+                    margin-bottom: 20px;
+                }
+
+                .plans-story-lead {
+                    font-size: 16px;
+                }
+            }
+
+            /* 旅行企画・提案内容 */
+            .plans-story-details {
+                max-width: 300px;
+                padding: 25px 0 30px;
+
+                h3 {
+                    font-size: 16px;
+                    margin-bottom: 20px;
+                }
+
+                ul {
+
+                    li {
+                        font-size: 13px;
+                        gap: 10px;
+                        margin-bottom: 12px;
+                    }
+                }
+            }
+
+            /* 旅行企画・提案料 */
+            .plans-story-price {
+                padding: 20px 10px;
+                margin-bottom: 0;
+
+                .plans-story-price-label {
+                    font-size: 14px;
+                }
+
+                .plans-story-price-amount {
+                    font-size: 30px;
+
+                    span {
+                        font-size: 17px;
+                    }
+                }
+
+                .plans-story-notice {
+                    font-size: 11px;
+                }
+            }
+        }
+
+    }
+
+}

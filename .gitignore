@@ -1,0 +1,11 @@
+# データベース接続情報
+/includes/db_config.php
+
+# macOSのシステムファイル
+.DS_Store
+
+# VS Codeのローカル設定
+/.vscode/
+
+# ログファイル
+*.log

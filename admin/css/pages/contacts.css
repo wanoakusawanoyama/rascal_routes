@@ -1,0 +1,309 @@
+/* 旅行相談室管理：一覧・詳細 */
+
+.admin-contacts-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    .admin-main {
+        flex: 1;
+    }
+
+    .admin-contacts-section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px 80px;
+
+            .admin-back {
+                margin-bottom: 30px;
+
+                    a {
+                        color: #367F91;
+                        font-size: 14px;
+
+                        &:hover {
+                            text-decoration: underline;
+                        }
+                    }
+            }
+
+            h1 {
+                font-size: 28px;
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+            .contacts-table-wrap,
+            .contacts-detail-card,
+            .contacts-empty {
+                background: #FFFFFF;
+                border-radius: 12px;
+            }
+
+            .contacts-empty {
+                padding: 40px 20px;
+                text-align: center;
+            }
+
+            .contacts-table,
+            .contacts-detail-table {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+
+                th,
+                td {
+                    padding: 20px;
+                    text-align: left;
+                    vertical-align: top;
+                    overflow-wrap: anywhere;
+                    border-bottom: 1px solid #EEEEEE;
+                }
+
+                tbody tr:last-child {
+                    th,
+                    td {
+                        border-bottom: none;
+                    }
+                }
+            }
+
+            .contacts-table {
+
+                thead th {
+                    padding: 16px 20px;
+                }
+
+                thead th:nth-child(1) {
+                    width: 20%;
+                }
+
+                thead th:nth-child(2) {
+                    width: 18%;
+                }
+
+                thead th:nth-child(3) {
+                    width: 38%;
+                }
+
+                thead th:nth-child(4),
+                thead th:nth-child(5) {
+                    width: 12%;
+                }
+            }
+
+            .contacts-status {
+                display: block;
+                text-align: center;
+                padding: 5px 10px;
+                border-radius: 8px;
+                font-size: 14px;
+                white-space: nowrap;
+            }
+
+            .is-unread {
+                background: #F3E3CF;
+                font-weight: bold;
+            }
+
+            .is-read {
+                background: #ECECEC;
+            }
+
+            .contacts-button {
+                display: block;
+                width: 100%;
+                padding: 6px 10px;
+                border: 1px solid #367F91;
+                border-radius: 8px;
+                background: #367F91;
+                color: #FFFFFF;
+                font-size: 14px;
+                line-height: 1.5;
+                text-align: center;
+
+                    &:hover {
+                        opacity: .7;
+                    }
+            }
+
+            .contacts-detail-card {
+                max-width: 800px;
+                margin: 0 auto;
+                padding: 40px;
+            }
+
+            .contacts-detail-table th {
+                width: 30%;
+            }
+
+            .contacts-message {
+                white-space: pre-wrap;
+            }
+
+            .contacts-detail-actions {
+                display: flex;
+                gap: 15px;
+                margin-top: 30px;
+                padding-top: 25px;
+                border-top: 1px solid #DDDDDD;
+
+                > a,
+                > form {
+                    flex: 1;
+                    min-width: 0;
+                    margin: 0;
+                }
+
+                .contacts-button {
+                    padding: 12px 10px;
+                }
+
+                .contacts-secondary {
+                    background: #FFFFFF;
+                    color: #244638;
+                    border-color: #244638;
+                }
+
+                .contacts-danger {
+                    background: #FFFFFF;
+                    color: #CC3333;
+                    border-color: #CC3333;
+                }
+            }
+        }
+    }
+
+@media screen and (max-width: 767px) {
+
+    .admin-contacts-page {
+
+        .admin-contacts-section {
+            padding: 25px 15px 40px;
+
+            .admin-back {
+                margin-bottom: 20px;
+
+                a {
+                    font-size: 13px;
+                }
+            }
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 25px;
+            }
+
+            .contacts-table-wrap {
+                background: transparent;
+            }
+
+            .contacts-table {
+                display: block;
+                font-size: 14px;
+
+                thead {
+                    position: absolute;
+                    width: 1px;
+                    height: 1px;
+                    overflow: hidden;
+                    clip-path: inset(50%);
+                    white-space: nowrap;
+                }
+
+                tbody {
+                    display: flex;
+                    flex-direction:
+                    column; gap: 15px;
+                }
+
+                tr {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr)auto;
+                    grid-template-areas:
+                        'date state'
+                        'name name'
+                        'summary summary'
+                        'operation operation';
+                        gap: 12px;
+                        padding: 15px;
+                        background: #FFFFFF;
+                        border-radius: 12px;
+                        align-items: center;
+                    }
+
+                td {
+                    display: block;
+                    padding: 0;
+                    border: none;
+                    min-width: 0;
+                }
+
+                .contacts-date {
+                    grid-area: date;
+                    font-size: 13px;
+                }
+
+                .contacts-name {
+                    grid-area: name;
+                    font-weight: bold;
+                }
+
+                .contacts-summary {
+                    grid-area: summary;
+                }
+
+                .contacts-state {
+                    grid-area: state;}
+
+                .contacts-operation {
+                    grid-area: operation;
+                    padding-top: 12px;
+                    border-top: 1px solid #EEEEEE;
+                }
+            }
+
+            .contacts-button {
+                min-height: 44px;
+                padding: 10px;
+            }
+
+            .contacts-detail-card {
+                padding: 25px 15px;
+            }
+
+            .contacts-detail-table {
+                display: block;
+
+                tbody,
+                tr,
+                th,
+                td {
+                    display: block;
+                    width: 100%;
+                }
+
+                tr {
+                    padding: 12px 0;
+                    border-bottom: 1px solid #EEEEEE;
+                }
+
+                th,
+                td {
+                    padding: 0;
+                    border: none;
+                    font-size: 14px;
+                }
+
+                th {
+                    margin-bottom: 8px;
+                }
+            }
+
+            .contacts-detail-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    }
+}

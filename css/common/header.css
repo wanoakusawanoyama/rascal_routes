@@ -1,0 +1,151 @@
+
+/* =========================
+   共通ヘッダー
+========================= */
+
+.site-header {
+    background-color: #244638;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 30px 60px;
+}
+
+/* ロゴ */
+.header-logo {
+    background-color: #F5F0E6;
+    width: 300px;
+    flex-shrink: 0;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* PC用マスコット */
+.header-mascot {
+    background-color: #F5F0E6;
+    width: 100px;
+    flex-shrink: 0;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* ナビゲーション */
+.header-nav {
+    ul {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px 25px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    a {
+        color: #F5F0E6;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: bold;
+
+        &:hover {
+            color: #D98B50;
+        }
+    }
+}
+
+/* PCではメニューボタンを非表示 */
+.menu-button {
+    display: none;
+}
+
+/* =========================
+   スマートフォン
+========================= */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        position: relative;
+        padding: 12px 30px;
+        gap: 15px;
+    }
+
+    .header-logo {
+        width: 180px;
+        max-width: 65%;
+    }
+
+    /* PC用マスコットを非表示 */
+    .header-mascot {
+        display: none;
+    }
+
+    /* タケノコのメニューボタン */
+    .menu-button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 0;
+        border: none;
+        background: none;
+        cursor: pointer;
+        color: #F5F0E6;
+        flex-shrink: 0;
+
+        img {
+            width: 55px;
+            height: auto;
+        }
+
+        span {
+            font-size: 11px;
+            font-weight: bold;
+        }
+    }
+
+    /* スマートフォン用ナビゲーション */
+    .header-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        box-sizing: border-box;
+        background-color: #244638;
+        padding: 20px ;
+        z-index: 100;
+
+        ul {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+        }
+
+        li {
+            border-bottom: 1px solid #587064;
+        }
+
+        a {
+            display: block;
+            padding: 15px 10px;
+            font-size: 15px;
+        }
+    }
+
+    /* メニューが開いたとき */
+    .header-nav.is-open {
+        display: block;
+    }
+}

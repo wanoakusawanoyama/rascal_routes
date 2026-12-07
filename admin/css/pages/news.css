@@ -1,0 +1,802 @@
+/* ========================================
+   お知らせ管理画面
+======================================== */
+
+.admin-news-page {
+
+    .admin-news-section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px 80px;
+        color: #244638;
+
+        /* 管理画面トップへ戻る */
+        .admin-back {
+            margin-bottom: 30px;
+
+            a {
+                color: #367F91;
+                font-size: 14px;
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        /* ページタイトル */
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin: 0 0 30px;
+        }
+
+        /* 新規登録ボタン */
+        .admin-news-create {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+
+            a {
+                display: inline-block;
+                padding: 14px 24px;
+                background-color: #244638;
+                color: #FFFFFF;
+                border-radius: 8px;
+                font-size: 16px;
+                text-decoration: none;
+                transition: opacity 0.3s;
+
+                &:hover {
+                    opacity: 0.8;
+                }
+            }
+        }
+
+        /* お知らせ一覧テーブル */
+        .admin-news-table-wrap {
+            background-color: #FFFFFF;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .admin-news-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 16px;
+
+            /* テーブル見出し */
+            thead {
+
+                th {
+                    padding: 16px 20px;
+                    text-align: left;
+                    font-weight: bold;
+                    border-bottom: 1px solid #EEEEEE;
+
+                    &:nth-child(1) {
+                        width: 18%;
+                    }
+
+                    &:nth-child(2) {
+                        width: 48%;
+                    }
+
+                    &:nth-child(3) {
+                        width: 20%;
+                    }
+
+                    &:nth-child(4) {
+                        width: 14%;
+                    }
+                }
+            }
+
+            /* テーブル本文 */
+            tbody {
+
+                tr {
+                    border-bottom: 1px solid #EEEEEE;
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+                }
+
+                td {
+                    padding: 20px;
+                    vertical-align: top;
+                    line-height: 1.8;
+                }
+            }
+
+            th,
+            td {
+                box-sizing: border-box;
+            }
+
+            /* 公開日時 */
+            .admin-news-date {
+                color: #333333;
+                white-space: nowrap;
+            }
+
+            /* タイトル */
+            .admin-news-title {
+                overflow-wrap: anywhere;
+            }
+
+            /* 公開ステータス */
+            .admin-news-status {
+                display: block;
+                padding: 5px 10px;
+                border-radius: 8px;
+                font-size: 14px;
+                text-align: center;
+                white-space: nowrap;
+
+                /* 公開中 */
+                &.status-published {
+                    background-color: #E3EDE5;
+                }
+
+                /* 予約公開 */
+                &.status-scheduled {
+                    background-color: #F3E3CF;
+                }
+
+                /* 非公開 */
+                &.status-unpublished {
+                    background-color: #ECECEC;
+                }
+            }
+
+            /* お知らせが0件の場合 */
+            .admin-news-empty {
+                padding: 40px 20px;
+                background-color: #FFFFFF;
+                border-radius: 12px;
+                text-align: center;
+                font-size: 14px;
+            }
+
+            /* 操作ボタン */
+            .admin-news-actions {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            /* 編集・削除ボタン共通 */
+            .admin-news-edit-button,
+            .admin-news-delete-button {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+                padding: 6px 10px;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 14px;
+                line-height: 1.5;
+                text-align: center;
+                text-decoration: none;
+                cursor: pointer;
+                transition: opacity 0.3s;
+
+                &:hover {
+                    opacity: 0.7;
+                }
+            }
+
+            /* 編集ボタン */
+            .admin-news-edit-button {
+                background-color: #367F91;
+                color: #FFFFFF;
+                border: 1px solid #367F91;
+            }
+
+            /* 削除ボタン */
+            .admin-news-delete-button {
+                background-color: #FFFFFF;
+                color: #CC3333;
+                border: 1px solid #CC3333;
+            }
+        }
+    }
+}
+/* ========================================
+   お知らせ管理画面 スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 767px) {
+
+    .admin-news-page {
+
+        .admin-news-section {
+            padding: 25px 15px 40px;
+
+            /* 管理画面トップへ戻る */
+            .admin-back {
+                margin-bottom: 20px;
+
+                a {
+                    font-size: 13px;
+                }
+            }
+
+            /* ページタイトル */
+            h1 {
+                font-size: 24px;
+                margin-bottom: 25px;
+            }
+
+            /* 新規登録ボタン */
+            .admin-news-create {
+                margin-bottom: 20px;
+
+                a {
+                    width: 100%;
+                    padding: 12px 10px;
+                    font-size: 14px;
+                    text-align: center;
+                }
+            }
+
+            /* テーブル外枠 */
+            .admin-news-table-wrap {
+                background-color: transparent;
+                border-radius: 0;
+                overflow: visible;
+            }
+
+            /* お知らせ一覧 */
+            .admin-news-table {
+                display: block;
+                font-size: 14px;
+
+                /* テーブル見出しを視覚的に非表示 */
+                thead {
+                    position: absolute;
+                    width: 1px;
+                    height: 1px;
+                    overflow: hidden;
+                    clip-path: inset(50%);
+                    white-space: nowrap;
+                }
+
+                tbody {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 15px;
+
+                    /* 記事カード */
+                    tr {
+                        display: grid;
+                        grid-template-columns: 1fr auto;
+                        grid-template-areas:
+                            "date state"
+                            "title title"
+                            "operation operation";
+                        align-items: center;
+                        gap: 12px;
+                        padding: 15px;
+                        background-color: #FFFFFF;
+                        border-radius: 12px;
+                        border: none;
+                    }
+
+                    td {
+                        display: block;
+                        min-width: 0;
+                        padding: 0;
+                    }
+                }
+
+                /* 公開日時 */
+                .admin-news-date {
+                    grid-area: date;
+                    font-size: 13px;
+                }
+
+                /* タイトル */
+                .admin-news-title {
+                    grid-area: title;
+                    font-size: 15px;
+                    font-weight: 500;
+                }
+
+                /* 公開ステータス */
+                .admin-news-state {
+                    grid-area: state;
+                }
+
+                .admin-news-status {
+                    min-width: 80px;
+                    padding: 4px 10px;
+                    font-size: 12px;
+                }
+
+                /* 操作エリア */
+                .admin-news-operation {
+                    grid-area: operation;
+                    padding-top: 12px;
+                    border-top: 1px solid #EEEEEE;
+                }
+
+                /* 操作ボタン */
+                .admin-news-actions {
+                    flex-direction: row;
+                    gap: 10px;
+                }
+
+                .admin-news-edit-button,
+                .admin-news-delete-button {
+                    flex: 1;
+                    min-width: 0;
+                    min-height: 44px;
+                    padding: 10px;
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+}
+
+/* ========================================
+   お知らせ新規登録・編集画面
+======================================== */
+
+.admin-news-create-page,
+.admin-news-edit-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    .admin-main {
+        flex: 1;
+    }
+
+    .admin-news-form-section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px 80px;
+
+        /* お知らせ一覧へ戻る */
+        .admin-back {
+            margin-bottom: 30px;
+
+            a {
+                color: #367F91;
+                font-size: 14px;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        /* ページタイトル */
+        h1 {
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* フォームカード */
+        .admin-news-form {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: #FFFFFF;
+            border-radius: 12px;
+
+            /* 入力項目 */
+            .admin-form-group {
+                margin-bottom: 25px;
+
+                > label,
+                legend {
+                    display: block;
+                    margin-bottom: 10px;
+                    font-size: 16px;
+                    font-weight: bold;
+                }
+
+                /* テキスト入力・本文・選択項目 */
+                input[type="text"],
+                input[type="datetime-local"],
+                textarea,
+                select {
+                    display: block;
+                    width: 100%;
+                    padding: 12px 15px;
+                    border: 1px solid #BFCBC3;
+                    border-radius: 6px;
+                    background-color: #FFFFFF;
+                    color: #244638;
+                    font-size: 16px;
+
+                    &::placeholder {
+                        color: #999999;
+                        font-size: 14px;
+                    }
+
+                    &:focus {
+                        border-color: #367F91;
+                        outline: 2px solid #E5F0F2;
+                    }
+                }
+
+                textarea {
+                    min-height: 240px;
+                    resize: vertical;
+                    line-height: 1.8;
+                }
+            }
+
+            /* 必須・任意 */
+            .admin-required,
+            .admin-optional {
+                margin-left: 10px;
+                font-size: 12px;
+                font-weight: normal;
+            }
+
+            .admin-required {
+                color: #A33D2D;
+            }
+
+            .admin-optional {
+                color: #777777;
+            }
+
+            /* 補足説明 */
+            .admin-form-note {
+                margin-top: 8px;
+                color: #666666;
+                font-size: 13px;
+                line-height: 1.7;
+            }
+
+            /* 各設定エリアの区切り */
+            .admin-news-image-group,
+            .admin-news-link-group,
+            .admin-news-publish-group {
+                padding-top: 25px;
+                border-top: 1px solid #DDDDDD;
+            }
+
+            /* 画像アップロードエリア */
+            .admin-image-upload {
+                padding: 25px;
+                background-color: #FAFAFA;
+                border: 1px solid #BFCBC3;
+                border-radius: 8px;
+                text-align: center;
+
+                /* 画像プレビュー */
+                .admin-image-preview {
+                    min-height: 180px;
+                    margin-bottom: 20px;
+                    padding: 20px;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    background-color: #FFFFFF;
+                    border: 1px dashed #BFCBC3;
+                    border-radius: 6px;
+
+                    p {
+                        color: #888888;
+                        font-size: 14px;
+                    }
+
+                    img {
+                        max-width: 100%;
+                        max-height: 400px;
+                        object-fit: contain;
+                    }
+
+                    img[hidden] {
+                        display: none;
+                    }
+                }
+
+                /* ファイル選択 */
+                input[type="file"] {
+                    max-width: 100%;
+                    font-size: 14px;
+                    color: #555555;
+
+                    &::file-selector-button {
+                        margin-right: 10px;
+                        padding: 8px 15px;
+                        border: 1px solid #367F91;
+                        border-radius: 6px;
+                        background-color: #FFFFFF;
+                        color: #367F91;
+                        font: inherit;
+                        cursor: pointer;
+                        transition: background-color 0.3s;
+
+                        &:hover {
+                            background-color: #E5F0F2;
+                        }
+                    }
+                }
+            }
+
+            /* 公開設定 */
+            fieldset {
+                min-width: 0;
+                margin: 0;
+                padding: 0;
+                border: none;
+            }
+
+            .admin-publish-options {
+                display: flex;
+                align-items: center;
+                gap: 30px;
+
+                label {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-size: 16px;
+                    cursor: pointer;
+                }
+
+                input[type="radio"] {
+                    width: 18px;
+                    height: 18px;
+                    margin: 0;
+                    accent-color: #244638;
+                    cursor: pointer;
+                }
+            }
+
+            /* 公開日時 */
+            input[type="datetime-local"] {
+                max-width: 320px;
+            }
+
+            /* 操作ボタンエリア */
+            .admin-news-form-actions {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 20px;
+                padding-top: 30px;
+                border-top: 1px solid #DDDDDD;
+            }
+
+            /* 操作ボタン共通 */
+            .admin-cancel-button,
+            .admin-save-button {
+                display: block;
+                min-width: 180px;
+                padding: 12px 25px;
+                border: 1px solid #244638;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: bold;
+                line-height: 1.8;
+                text-align: center;
+                transition: background-color 0.3s;
+            }
+
+            /* キャンセルボタン */
+            .admin-cancel-button {
+                background-color: #FFFFFF;
+                color: #244638;
+
+                &:hover {
+                    background-color: #E3EDE5;
+                }
+            }
+
+            /* 登録・更新ボタン */
+            .admin-save-button {
+                background-color: #244638;
+                color: #FFFFFF;
+
+                &:hover:not(:disabled) {
+                    background-color: #367F91;
+                    border-color: #367F91;
+                }
+
+                &:disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
+                }
+            }
+
+            /* エラーメッセージ */
+            .admin-form-errors {
+                margin-bottom: 30px;
+                padding: 20px;
+                background-color: #FFF1EF;
+                border: 1px solid #D9A29B;
+                border-radius: 8px;
+                color: #A33D2D;
+                font-size: 14px;
+
+                p {
+                    margin-bottom: 8px;
+                    font-weight: bold;
+                }
+
+                ul {
+                    margin: 0;
+                    padding-left: 20px;
+
+                        li {
+                            line-height: 1.8;
+                        }
+                }
+            }
+        }
+    }
+}
+
+/* ========================================
+   お知らせ新規登録・編集画面
+   スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 767px) {
+
+    .admin-news-create-page,
+    .admin-news-edit-page {
+        min-height: 100dvh;
+
+        .admin-news-form-section {
+            padding: 25px 15px 40px;
+
+            /* お知らせ一覧へ戻る */
+            .admin-back {
+                margin-bottom: 20px;
+
+                a {
+                    font-size: 13px;
+                }
+            }
+
+            /* ページタイトル */
+            h1 {
+                margin-bottom: 25px;
+                font-size: 24px;
+            }
+
+            /* フォームカード */
+            .admin-news-form {
+                padding: 25px 15px;
+
+                /* 入力項目 */
+                .admin-form-group {
+                    margin-bottom: 20px;
+
+                    > label,
+                    legend {
+                        margin-bottom: 8px;
+                        font-size: 14px;
+                    }
+
+                    input[type="text"],
+                    input[type="datetime-local"],
+                    textarea,
+                    select {
+                        min-width: 0;
+                        padding: 12px 10px;
+                        font-size: 16px;
+
+                        &::placeholder {
+                            font-size: 13px;
+                        }
+                    }
+
+                    textarea {
+                        min-height: 200px;
+                    }
+                }
+
+                /* 必須・任意 */
+                .admin-required,
+                .admin-optional {
+                    margin-left: 8px;
+                    font-size: 11px;
+                }
+
+                /* 補足説明 */
+                .admin-form-note {
+                    font-size: 12px;
+                }
+
+                /* 各設定エリアの区切り */
+                .admin-news-image-group,
+                .admin-news-link-group,
+                .admin-news-publish-group {
+                    padding-top: 20px;
+                }
+
+                /* 画像アップロードエリア */
+                .admin-image-upload {
+                    padding: 15px 10px;
+
+                    /* 画像プレビュー */
+                    .admin-image-preview {
+                        min-height: 140px;
+                        margin-bottom: 15px;
+                        padding: 10px;
+
+                        p {
+                            font-size: 13px;
+                        }
+
+                        img {
+                            max-height: 280px;
+                        }
+                    }
+
+                    /* ファイル選択 */
+                    input[type="file"] {
+                        width: 100%;
+                        min-width: 0;
+                        font-size: 12px;
+
+                        &::file-selector-button {
+                            margin-right: 5px;
+                            padding: 8px 10px;
+                        }
+                    }
+                }
+
+                /* 公開設定 */
+                .admin-publish-options {
+                    flex-wrap: wrap;
+                    gap: 20px;
+
+                    label {
+                        min-height: 44px;
+                        font-size: 14px;
+                    }
+                }
+
+                /* 公開日時 */
+                input[type="datetime-local"] {
+                    width: 100%;
+                    max-width: 100%;
+                }
+
+                /* 操作ボタンエリア */
+                .admin-news-form-actions {
+                    gap: 10px;
+                    padding-top: 20px;
+                }
+
+                /* 操作ボタン共通 */
+                .admin-cancel-button,
+                .admin-save-button {
+                    flex: 1;
+                    min-width: 0;
+                    min-height: 44px;
+                    padding: 12px 5px;
+                    font-size: 14px;
+                }
+
+                /* エラーメッセージ */
+                .admin-form-errors {
+                    margin-bottom: 20px;
+                    padding: 15px;
+                    font-size: 13px;
+                }
+            }
+        }
+    }
+}

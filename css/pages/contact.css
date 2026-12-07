@@ -1,0 +1,586 @@
+
+.contact-section {
+    background-color: #244638;
+    color: #F5F0E6;
+    padding: 60px 20px 80px;
+    border-top: 40px solid #F5F0E6;
+
+    .contact-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+
+        /* ページタイトル・導入文 */
+        .contact-intro {
+            text-align: center;
+            margin-bottom: 50px;
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 25px;
+            }
+
+            h2 {
+                font-size: 20px;
+                margin-bottom: 25px;
+            }
+
+            p {
+                font-size: 16px;
+                line-height: 1.8;
+                margin: 0;
+            }
+        }
+
+        /* お問い合わせフォーム全体 */
+        .contact-form-box {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 30px 50px;
+            background-color: #F5F0E6;
+            color: #244638;
+            border-radius: 10px;
+            box-sizing: border-box;
+
+            /* フォーム見出し */
+            .contact-form-heading {
+                max-width: 500px;
+                min-height: 80px;
+                margin: 0 auto 30px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                h2 {
+                    font-size: 20px;
+                    margin: 0;
+                }
+
+                /* タケノコキャラクター */
+                .contact-character {
+                    position: absolute;
+                    right: 20px;
+                    width: 100px;
+                    height: auto;
+                }
+            }
+
+            /* 入力エリア */
+            .contact-form {
+                max-width: 500px;
+                margin: 0 auto;
+
+                /* 各入力項目 */
+                .contact-form-group {
+                    margin-bottom: 25px;
+
+                    label {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        font-size: 16px;
+                        font-weight: bold;
+                        margin-bottom: 8px;
+                    }
+
+                    /* 必須・任意 */
+                    .contact-required,
+                    .contact-optional {
+                        display: inline-block;
+                        padding: 2px 10px;
+                        border-radius: 3px;
+                        font-size: 12px;
+                        font-weight: normal;
+                    }
+
+                    .contact-required {
+                        background-color: #DF9055;
+                    }
+
+                    .contact-optional {
+                        background-color: #E4DDD0;
+                    }
+
+                    /* 入力欄共通 */
+                    input,
+                    textarea {
+                        display: block;
+                        width: 100%;
+                        padding: 12px;
+                        background-color: #fff;
+                        color: #244638;
+                        border: 1px solid #B6BFB7;
+                        border-radius: 5px;
+                        box-sizing: border-box;
+                        font-family: inherit;
+                        font-size: 16px;
+                        line-height: 1.6;
+
+                        &::placeholder {
+                            color: #69786E;
+                        }
+
+                        &:focus {
+                            outline: 2px solid #367F91;
+                            outline-offset: 1px;
+                        }
+                    }
+
+                    /* 1行の入力欄 */
+                    input {
+                        height: 48px;
+                    }
+
+                    /* 複数行の入力欄 */
+                    textarea {
+                        resize: vertical;
+                    }
+
+                    /* あなたの妄想旅行 */
+                    #message {
+                        min-height: 180px;
+                    }
+
+                    /* 行き先・旅行時期・予算など */
+                    #travel_details {
+                        min-height: 120px;
+                    }
+                }
+
+                /* 個人情報の取り扱い */
+                .contact-privacy {
+                    font-size: 13px;
+                    line-height: 1.8;
+                    margin: 30px 0 20px;
+                }
+
+                /* 確認ボタン */
+                .contact-form-button {
+                    margin-top: 30px;
+
+                    button {
+                        display: block;
+                        width: 100%;
+                        padding: 15px 20px;
+                        background-color: #DF9055;
+                        color: #244638;
+                        border: none;
+                        border-radius: 5px;
+                        font-family: inherit;
+                        font-size: 16px;
+                        font-weight: bold;
+                        cursor: pointer;
+                        transition: background-color 0.3s;
+
+                        &:hover {
+                            background-color: #E9AA7C;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+/* 送信内容確認画面 */
+.contact-section.contact-confirm {
+
+    .contact-inner {
+
+        .contact-form-box {
+            padding: 50px 30px;
+
+            /* フォーム見出し */
+            .contact-form-heading {
+                min-height: auto;
+                margin-bottom: 20px;
+
+                h1 {
+                    font-size: 22px;
+                    text-align: center;
+                    margin: 0;
+                }
+            }
+
+            /* 確認画面の説明 */
+            .contact-confirm-lead {
+                font-size: 16px;
+                line-height: 1.8;
+                text-align: center;
+                margin-bottom: 40px;
+            }
+
+            .contact-form {
+
+                .contact-form-group {
+
+                    /* 項目名 */
+                    .contact-confirm-label {
+                        font-size: 16px;
+                        font-weight: bold;
+                        margin: 0 0 8px;
+                    }
+
+                    /* 入力内容 */
+                    .contact-confirm-value {
+                        background-color: #E8E4DB;
+                        border: 1px solid #D4CEC2;
+                        border-radius: 5px;
+                        padding: 15px;
+                        font-size: 16px;
+                        line-height: 1.8;
+                        overflow-wrap: anywhere;
+                    }
+                }
+
+                /* 修正する */
+                .contact-back {
+                    margin-top: 25px;
+
+                    a {
+                        color: #367F91;
+                        font-size: 15px;
+                        text-decoration: none;
+
+                        &:hover {
+                            text-decoration: underline;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+/* 送信完了画面 */
+.contact-complete-section {
+    background-color: #F5F0E6;
+    color: #244638;
+    padding: 60px 20px;
+
+    .contact-complete-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+
+        /* 竹林の背景写真 */
+        .contact-complete-visual {
+            background-image: url("../../images/top/bamboo.webp");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 80px 40px;
+
+            /* メッセージボックス */
+            .contact-complete-message {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 40px 30px;
+                background-color: #E3EDE5;
+                border-radius: 20px;
+                box-sizing: border-box;
+
+                h1 {
+                    font-size: 20px;
+                    text-align: center;
+                    line-height: 1.6;
+                    margin: 0 0 30px;
+                }
+
+                p {
+                    font-size: 16px;
+                    line-height: 1.8;
+                    margin: 0 0 20px;
+                }
+
+                /* 署名 */
+                .contact-complete-signature {
+                    font-weight: bold;
+                    text-align: right;
+                    margin: 30px 0 0;
+                }
+            }
+        }
+
+        /* トップページへ戻る */
+        .contact-complete-button {
+            text-align: center;
+            margin-top: 40px;
+
+            a {
+                display: inline-block;
+                padding: 15px 40px;
+                background-color: #D98B50;
+                color: #244638;
+                border-radius: 5px;
+                font-size: 16px;
+                font-weight: bold;
+                text-decoration: none;
+                transition: background-color 0.3s;
+
+                &:hover {
+                    background-color: #E9AA7C;
+                }
+            }
+        }
+    }
+}
+
+/* エラーメッセージ */
+.contact-errors {
+    background-color: #FFF1EF;
+    color: #A5362B;
+    border: 1px solid #D9A29C;
+    border-radius: 10px;
+    padding: 20px 25px;
+    margin-bottom: 30px;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: left;
+
+    ul {
+        margin: 0;
+        padding-left: 20px;
+        list-style: disc;
+    }
+
+    li {
+        margin-bottom: 5px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+/* スマートフォン対応 */
+@media screen and (max-width: 767px) {
+
+    .contact-section {
+        border-top-width: 20px;
+        padding: 40px 20px 50px;
+
+        .contact-inner {
+
+            /* ページタイトル・導入文 */
+            .contact-intro {
+                margin-bottom: 30px;
+
+                h1 {
+                    font-size: 20px;
+                    margin-bottom: 20px;
+                }
+
+                h2 {
+                    font-size: 18px;
+                    margin-bottom: 20px;
+                }
+
+                p {
+                    font-size: 14px;
+                    line-height: 1.8;
+                }
+            }
+
+            /* お問い合わせフォーム全体 */
+            .contact-form-box {
+                padding: 25px 15px 40px;
+
+                /* フォーム見出し */
+                .contact-form-heading {
+                    min-height: auto;
+                    margin-bottom: 25px;
+                    flex-direction: column;
+                    gap: 10px;
+
+                    h2 {
+                        font-size: 18px;
+                    }
+
+                    /* タケノコキャラクター */
+                    .contact-character {
+                        position: static;
+                        width: 70px;
+                    }
+                }
+
+                /* 入力エリア */
+                .contact-form {
+
+                    .contact-form-group {
+                        margin-bottom: 20px;
+
+                        label {
+                            font-size: 14px;
+                            gap: 8px;
+                            flex-wrap: wrap;
+                        }
+
+                        /* 必須・任意 */
+                        .contact-required,
+                        .contact-optional {
+                            font-size: 11px;
+                            padding: 2px 8px;
+                        }
+
+                        /* 入力欄共通 */
+                        input,
+                        textarea {
+                            font-size: 16px;
+                            padding: 10px;
+                        }
+
+                        input {
+                            height: 48px;
+                        }
+
+                        /* あなたの妄想旅行 */
+                        #message {
+                            min-height: 180px;
+                        }
+
+                        /* 行き先・旅行時期・予算など */
+                        #travel_details {
+                            min-height: 120px;
+                        }
+                    }
+
+                    /* 個人情報の取り扱い */
+                    .contact-privacy {
+                        font-size: 12px;
+                        margin: 25px 0 20px;
+                    }
+
+                    /* 確認ボタン */
+                    .contact-form-button {
+
+                        button {
+                            font-size: 16px;
+                            padding: 15px 10px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* エラーメッセージ */
+    .contact-errors {
+        padding: 15px;
+        margin-bottom: 20px;
+        font-size: 14px;
+
+        ul {
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 5px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+
+
+/* 送信内容確認画面・スマートフォン対応 */
+@media screen and (max-width: 767px) {
+
+    .contact-section.contact-confirm {
+
+        .contact-inner {
+
+            .contact-form-box {
+
+                /* フォーム見出し */
+                .contact-form-heading {
+                    margin-bottom: 15px;
+
+                    h1 {
+                        font-size: 20px;
+                    }
+                }
+
+                /* 確認画面の説明 */
+                .contact-confirm-lead {
+                    font-size: 14px;
+                    margin-bottom: 30px;
+                }
+
+                .contact-form {
+
+                    .contact-form-group {
+
+                        /* 項目名 */
+                        .contact-confirm-label {
+                            font-size: 14px;
+                            margin-bottom: 8px;
+                        }
+
+                        /* 入力内容 */
+                        .contact-confirm-value {
+                            padding: 12px;
+                            font-size: 14px;
+                            line-height: 1.8;
+                        }
+                    }
+
+                    /* 修正する */
+                    .contact-back {
+                        margin-top: 20px;
+
+                        a {
+                            font-size: 14px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+/* 送信完了画面・スマートフォン対応 */
+@media screen and (max-width: 767px) {
+
+    .contact-complete-section {
+        padding: 40px 20px 50px;
+
+        .contact-complete-inner {
+
+            /* 竹林の背景写真 */
+            .contact-complete-visual {
+                padding: 40px 15px;
+
+                /* メッセージボックス */
+                .contact-complete-message {
+                    padding: 30px 20px;
+                    border-radius: 18px;
+
+                    h1 {
+                        font-size: 18px;
+                        margin-bottom: 25px;
+                    }
+
+                    p {
+                        font-size: 14px;
+                        line-height: 1.8;
+                        margin-bottom: 20px;
+                    }
+
+                    /* 署名 */
+                    .contact-complete-signature {
+                        margin: 25px 0 0;
+                    }
+                }
+            }
+
+            /* トップページへ戻る */
+            .contact-complete-button {
+                margin-top: 30px;
+
+                a {
+                    padding: 15px 30px;
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+}
