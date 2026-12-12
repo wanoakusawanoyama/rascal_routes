@@ -95,6 +95,7 @@ $_SESSION['contact_submit_token'] = bin2hex(random_bytes(32));
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>旅行相談室確認画面｜RASCAL ROUTES</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages/contact.css">
 </head>
 
 <body>

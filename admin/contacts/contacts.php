@@ -8,6 +8,9 @@ require_once __DIR__ . '/../../includes/db.php';
 
 $admin_path = '../';
 
+// CSRFトークンの取得
+$csrf_token = generate_csrf_token();
+
 function contact_h($value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
@@ -23,6 +26,7 @@ $contacts = $pdo->query("SELECT id, name, message, is_read, created_at FROM cont
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>旅行相談室管理｜RASCAL ROUTES 管理画面</title>
    <link rel="stylesheet" href="../css/admin.css">
+   <link rel="stylesheet" href="../css/pages/contacts.css">
 </head>
 
 <body class="admin-contacts-page">

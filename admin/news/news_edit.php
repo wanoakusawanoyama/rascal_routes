@@ -284,6 +284,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>お知らせ編集｜RASCAL ROUTES 管理画面</title>
     <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/pages/news.css">
 </head>
 
 <body class="admin-news-create-page admin-news-edit-page">

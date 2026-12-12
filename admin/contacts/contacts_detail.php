@@ -54,6 +54,7 @@ $csrf_token = generate_csrf_token();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ご相談･お問い合わせ詳細｜RASCAL ROUTES 管理画面</title>
     <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/pages/contacts.css">
 </head>
 
 <body class="admin-contacts-page">

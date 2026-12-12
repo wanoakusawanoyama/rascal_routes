@@ -1,8 +1,7 @@
 <?php
 session_start();
 
-// 以前の確認・送信完了状態を解除
-unset($_SESSION['contact_submit_token']);
+// 送信完了状態を解除
 unset($_SESSION['contact_completed']);
 
 // 入力内容の取得
@@ -27,6 +26,7 @@ if (empty($_SESSION['contact_token'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>旅行相談室｜RASCAL ROUTES</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages/contact.css">
 </head>
 
 <body>

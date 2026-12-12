@@ -54,6 +54,7 @@ $status_labels = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>お知らせ管理 | RASCAL ROUTES</title>
     <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/pages/news.css">
 </head>
 
 <body class="admin-news-page">

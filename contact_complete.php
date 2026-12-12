@@ -28,7 +28,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // データベース接続
     require_once __DIR__ . '/includes/db.php';
 
+    // 回数制限
+    require_once __DIR__ . '/includes/rate_limit.php';
+
     try {
+
+        // お問い合わせ回数制限の設定
+        $contact_max_attempts = 3;
+        $contact_window_seconds = 10 * 60;
+
+        // お問い合わせ回数制限
+        if (!consume_rate_limit(
+            $pdo,
+            'contact',
+            $contact_max_attempts,
+            $contact_window_seconds
+        )) {
+
+            // 最終送信トークンを削除
+            unset($_SESSION['contact_submit_token']);
+
+            // ユーザー向けエラーメッセージ
+            $_SESSION['contact_errors'] = [
+                '短時間に複数のお問い合わせが送信されました。時間をおいて、もう一度お試しください。'
+            ];
+
+            header('Location: contact.php', true, 303);
+            exit;
+        }
+
+        // 古い回数制限の記録を削除
+        cleanup_rate_limits($pdo);
 
         // お問い合わせ内容を保存
         $sql = "
@@ -104,6 +134,7 @@ if (
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>旅行相談室送信完了画面｜RASCAL ROUTES</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages/contact.css">
 </head>
 
 <body>

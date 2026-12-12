@@ -7,6 +7,9 @@ require_once __DIR__ . '/includes/csrf.php';
 // データベース接続
 require_once __DIR__ . '/../includes/db.php';
 
+// 回数制限
+require_once __DIR__ . '/../includes/rate_limit.php';
+
 
 // ログイン済みの場合は管理画面トップへ
 if (!empty($_SESSION['admin_id'])) {
@@ -21,79 +24,110 @@ if (!empty($_SESSION['admin_id'])) {
 $error = '';
 $username = '';
 
+// ログイン回数制限の設定
+$login_max_attempts = 5;
+$login_window_seconds = 15 * 60;
+
 
 // POST送信された場合
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    // 入力内容を取得
-    $username = is_string($_POST['username'] ?? null)
-        ? trim($_POST['username'])
-        : '';
+    try {
 
-    $password = is_string($_POST['password'] ?? null)
-        ? $_POST['password']
-        : '';
+        // 入力内容を取得
+        $username = is_string($_POST['username'] ?? null)
+            ? trim($_POST['username'])
+            : '';
 
-    $csrf_token = $_POST['csrf_token'] ?? '';
+        $password = is_string($_POST['password'] ?? null)
+            ? $_POST['password']
+            : '';
 
-
-    // CSRFトークンの検証
-    if (!verify_csrf_token($csrf_token)) {
-
-        $error = '不正なリクエストです。もう一度お試しください。';
-
-    // 入力チェック
-    } elseif ($username === '' || $password === '') {
-
-        $error = 'ユーザーIDとパスワードを入力してください。';
-
-    } else {
-
-        // 管理者情報を検索
-        $sql = 'SELECT id, username, password
-                FROM admins
-                WHERE username = :username
-                LIMIT 1';
-
-        $stmt = $pdo->prepare($sql);
-
-        $stmt->execute([
-            ':username' => $username
-        ]);
-
-        $admin = $stmt->fetch(PDO::FETCH_ASSOC);
+        $csrf_token = $_POST['csrf_token'] ?? '';
 
 
-        // パスワードの照合
-        if (
-            $admin &&
-            password_verify($password, $admin['password'])
-        ) {
+        // CSRFトークンの検証
+        if (!verify_csrf_token($csrf_token)) {
 
-            // セッションIDを再生成
-            session_regenerate_id(true);
+            $error = '不正なリクエストです。もう一度お試しください。';
 
-            // 管理者情報をセッションに保存
-            $_SESSION['admin_id'] = $admin['id'];
-            $_SESSION['admin_username'] = $admin['username'];
+        // 入力チェック
+        } elseif ($username === '' || $password === '') {
 
-            // CSRFトークンを更新
-            unset($_SESSION['csrf_token']);
+            $error = 'ユーザーIDとパスワードを入力してください。';
 
-            // 管理画面トップへ移動
-            header('Location: index.php');
-            exit;
+        // ログイン回数制限
+        } elseif (!consume_rate_limit(
+            $pdo,
+            'login',
+            $login_max_attempts,
+            $login_window_seconds
+        )) {
+
+            $error = 'ログイン試行回数が上限に達しました。時間をおいて、もう一度お試しください。';
 
         } else {
 
-            $error = 'ユーザーIDまたはパスワードが正しくありません。';
+            // 古い回数制限の記録を削除
+            cleanup_rate_limits($pdo);
+
+            // 管理者情報を検索
+            $sql = 'SELECT id, username, password
+                    FROM admins
+                    WHERE username = :username
+                    LIMIT 1';
+
+            $stmt = $pdo->prepare($sql);
+
+            $stmt->execute([
+                ':username' => $username
+            ]);
+
+            $admin = $stmt->fetch(PDO::FETCH_ASSOC);
+
+
+            // パスワードの照合
+            if (
+                $admin &&
+                password_verify($password, $admin['password'])
+            ) {
+
+                // ログイン試行回数をリセット
+                reset_rate_limit($pdo, 'login');
+
+                // セッションIDを再生成
+                session_regenerate_id(true);
+
+                // 管理者情報をセッションに保存
+                $_SESSION['admin_id'] = $admin['id'];
+                $_SESSION['admin_username'] = $admin['username'];
+
+                // CSRFトークンを更新
+                unset($_SESSION['csrf_token']);
+
+                // 管理画面トップへ移動
+                header('Location: index.php');
+                exit;
+
+            } else {
+
+                $error = 'ユーザーIDまたはパスワードが正しくありません。';
+
+            }
 
         }
+
+    } catch (PDOException $e) {
+
+        // エラー内容をサーバーのログに記録
+        error_log($e->getMessage());
+
+        // ユーザー向けエラーメッセージ
+        $error = 'ログイン処理に失敗しました。時間をおいて、もう一度お試しください。';
 
     }
 
 }
-
 
 // CSRFトークンを生成
 $csrf_token = generate_csrf_token();
@@ -108,6 +142,7 @@ $csrf_token = generate_csrf_token();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>管理者ログイン | RASCAL ROUTES</title>
     <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/pages/login.css">
 </head>
 
 <body class="admin-login-page">
